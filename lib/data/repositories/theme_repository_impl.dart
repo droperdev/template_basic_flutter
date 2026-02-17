@@ -1,8 +1,7 @@
+
 import 'package:flutter/material.dart';
-
-import '../../domain/repositories/theme_repository.dart';
-
-import '../datasources/local_data_source.dart';
+import 'package:form_test/data/datasources/local_data_source.dart';
+import 'package:form_test/domain/repositories/theme_repository.dart';
 
 class ThemeRepositoryImpl implements ThemeRepository {
   final LocalDataSource _dataSource;

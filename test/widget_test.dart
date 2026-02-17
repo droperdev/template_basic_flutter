@@ -5,6 +5,10 @@ import 'package:form_test/domain/repositories/locale_repository.dart';
 import 'package:form_test/domain/repositories/theme_repository.dart';
 import 'package:form_test/main.dart';
 
+import 'package:get_it/get_it.dart';
+
+final sl = GetIt.instance;
+
 class MockLocaleRepository implements LocaleRepository {
   @override
   Future<Locale?> getLocale() async => null;
@@ -22,13 +26,23 @@ class MockThemeRepository implements ThemeRepository {
 }
 
 void main() {
-  testWidgets('App smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(MyApp(
-      localeRepository: MockLocaleRepository(),
-      themeRepository: MockThemeRepository(),
-    ));
+  setUp(() async {
+    sl.reset();
+    sl.registerSingleton<LocaleRepository>(MockLocaleRepository());
+    sl.registerSingleton<ThemeRepository>(MockThemeRepository());
 
+    sl.registerFactory(() => MockLocaleRepository());
+    sl.registerFactory(() => MockThemeRepository());
+  });
+
+  tearDown(() async {
+    await sl.reset();
+  });
+  testWidgets('App smoke test', (WidgetTester tester) async {
+    await tester.pumpWidget(MyApp());
     
+    await tester.pumpAndSettle();
+
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 }
